@@ -149,6 +149,19 @@ class Blog extends Model {
   })
   commentAllowedRoles?: string;
 
+  @Column({
+    type: DataType.STRING,
+    defaultValue: null,
+  })
+  topic!: string;
+
+  @Column({
+    type: DataType.TINYINT,
+    defaultValue: 1,
+    comment: '模式字段，1:层级 2:平铺',
+  })
+  mode!: number; // 模式字段，1:层级 2:平铺
+
   @ForeignKey(() => User)
   @Column({
     type: DataType.INTEGER,

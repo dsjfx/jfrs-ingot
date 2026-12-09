@@ -34,6 +34,13 @@ class RequirementApi {
     version: Joi.string().max(20).allow('').default(''),
     progress: Joi.number().min(0).max(100).default(0),
     actualHours: Joi.number().min(0).default(0),
+    id: Joi.number().optional(), // 用于更新时的ID
+    actualTime: Joi.date().allow(null).allow(''),
+    createdBy: Joi.string().max(50).allow('').allow(null).default(''),
+    updatedBy: Joi.string().max(50).allow('').allow(null).default(''),
+    createdAt: Joi.date().allow(null).allow(''),
+    updatedAt: Joi.date().allow(null).allow(''),
+    deletedAt: Joi.date().allow(null).allow(''),
   });
 
   /**
