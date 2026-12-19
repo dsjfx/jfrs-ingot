@@ -124,7 +124,7 @@ class RequirementApi {
 
       // 使用 partial 允许部分更新
       const { error, value } = RequirementApi.createSchema
-        .fork(['name', 'system', 'content', 'planned_time'], schema => schema.optional())
+        .fork(['name', 'system', 'content', 'plannedTime'], schema => schema.optional())
         .validate(req.body);
 
       if (error) throw new AppError(error.details[0].message, 400);
